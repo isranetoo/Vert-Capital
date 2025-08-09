@@ -1,55 +1,29 @@
 export default function Hero() {
   return (
-    <section
-      className="relative h-screen flex flex-col justify-center items-start px-6 md:px-20 text-white overflow-hidden"
-      style={{
-        backgroundImage: "linear-gradient(120deg, rgba(34,197,94,0.25) 0%, rgba(0,0,0,0.7) 100%), url('https://images.unsplash.com/photo-1507679799987-c73779587ccf')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      {/* Animated Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-green-400/20 via-black/60 to-black/80 animate-pulse-slow"></div>
-
-      {/* Floating Shapes */}
-      <div className="absolute -top-20 -left-20 w-72 h-72 bg-green-400/20 rounded-full blur-3xl animate-float-slow"></div>
-      <div className="absolute bottom-0 right-0 w-40 h-40 bg-green-500/10 rounded-full blur-2xl animate-float"></div>
-
-      {/* Conteúdo */}
-      <div className="relative z-10 max-w-2xl animate-fade-in-up">
-        <h1 className="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight drop-shadow-lg">
-          FoGu Capital is a <span className="text-green-400 bg-white/10 px-2 rounded-lg">global asset</span> management<br className="hidden md:block" />
-          <span className="text-green-300">&amp; fintech</span> firm
+    <section className="relative">
+      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24 text-center">
+        <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
+          We make it easy for <br /> everyone to invest
         </h1>
-        <p className="mt-8 text-xl md:text-2xl text-gray-200/90 font-light drop-shadow">
-          The future of <span className="text-green-400 font-semibold">sustainable finance</span> starts here.
+        <p className="mt-4 text-gray-300 max-w-2xl mx-auto">
+          A clean platform to manage, monitor and grow your investments with safety and clarity.
         </p>
-        <a
-          href="/contato"
-          className="mt-10 inline-block px-8 py-4 bg-gradient-to-r from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 text-white font-bold rounded-full shadow-lg transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-300/50"
-        >
-          Contact Us <span className="ml-2">↗</span>
-        </a>
+
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <button className="rounded-md bg-mint text-ink font-semibold px-5 py-3">Get Started</button>
+          <button className="rounded-md border border-white/20 px-5 py-3">Watch Demo</button>
+        </div>
+
+        {/* mockups: cards do dashboard */}
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {[1,2,3].map(i => (
+            <div key={i} className="rounded-xl bg-panel/70 border border-white/10 p-4 shadow-soft">
+              <div className="h-28 bg-black/20 rounded-md" />
+              <p className="mt-3 text-sm text-gray-300">Small metric/graph</p>
+            </div>
+          ))}
+        </div>
       </div>
-      {/* Custom Animations */}
-      <style>{`
-        .animate-float-slow { animation: float 8s ease-in-out infinite alternate; }
-        .animate-float { animation: float 5s ease-in-out infinite alternate; }
-        .animate-fade-in-up { animation: fadeInUp 1.2s cubic-bezier(.39,.575,.565,1) both; }
-        .animate-pulse-slow { animation: pulse 6s cubic-bezier(.4,0,.6,1) infinite; }
-        @keyframes float {
-          0% { transform: translateY(0px) scale(1); }
-          100% { transform: translateY(-30px) scale(1.08); }
-        }
-        @keyframes fadeInUp {
-          0% { opacity: 0; transform: translateY(40px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.85; }
-        }
-      `}</style>
     </section>
-  );
+  )
 }

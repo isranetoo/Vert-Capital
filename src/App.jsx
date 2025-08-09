@@ -1,48 +1,36 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
 
-// Páginas
-import Produtos from "./pages/Produtos";
-import Equipe from "./pages/Equipe";
-import Sobre from "./pages/Sobre";
-import Contato from "./pages/Contato";
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Services from './components/Services'
+import WhyUs from './components/WhyUs'
+import FeatureShowcase from './components/FeatureShowcase'
+import Steps from './components/Steps'
+import FAQ from './components/FAQ'
+import Testimonial from './components/Testimonial'
+import CTA from './components/CTA'
+import Footer from './components/Footer'
 
-// Componentes da Home
-import Hero from "./components/Hero";
-import UnifiedCards from "./components/UnifiedCards";
-import StrategicAdvisory from "./components/StrategicAdvisory";
-import AiSolutions from "./components/AiSolutions";
-import FocusAreas from "./components/FocusAreas";
 
 export default function App() {
   return (
-    <Router>
-      <Navbar />
-      <div className="min-h-screen bg-gray-900 text-white">
-        <Routes>
-          {/* Home */}
-          <Route
-            path="/"
-            element={
-              <>
-                <Hero />
-                <UnifiedCards />
-                <StrategicAdvisory />
-                <AiSolutions />
-                <FocusAreas />
-              </>
-            }
-          />
-
-          {/* Outras páginas */}
-          <Route path="/produtos" element={<Produtos />} />
-          <Route path="/equipe" element={<Equipe />} />
-          <Route path="/sobre" element={<Sobre />} />
-          <Route path="/contato" element={<Contato />} />
-        </Routes>
+    <div className="relative overflow-hidden bg-gray-900 text-white min-h-screen">
+      {/* Glow de fundo premium */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-teal/20 blur-3xl" />
+        <div className="absolute top-1/3 right-0 h-96 w-96 rounded-full bg-mint/10 blur-3xl" />
+        {/* Ornamentos extras podem ser adicionados aqui */}
       </div>
+
+      <Navbar />
+      <Hero />
+      <Services />
+      <WhyUs />
+      <FeatureShowcase />
+      <Steps />
+      <FAQ />
+      <Testimonial />
+      <CTA />
       <Footer />
-    </Router>
-  );
+    </div>
+  )
 }
